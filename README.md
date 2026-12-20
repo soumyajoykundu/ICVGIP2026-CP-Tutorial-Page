@@ -4,7 +4,7 @@
 
 ### ICVGIP 2026 · Tutorial
 
-**21 December 2026 · IIT Kharagpur Research Park, Kolkata, India**
+**21 December 2026 · ISI Kolkata, India**
 
 [![Tutorial page](https://img.shields.io/badge/Tutorial-Webpage-716cff?style=flat-square)](https://soumyajoykundu.github.io/ICVGIP2026-CP-Tutorial-Page/)
 [![Slides](https://img.shields.io/badge/Slides-PDF-69a9ff?style=flat-square)](slides/ICVGIP2026-Conformal-Prediction-Tutorial.pdf)
