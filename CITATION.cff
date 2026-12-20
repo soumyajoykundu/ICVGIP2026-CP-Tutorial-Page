@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this tutorial material, please cite it as below."
+title: "Uncertainty Quantification via Conformal Prediction"
+abstract: >-
+  Tutorial material from ICVGIP 2026: slides and two hands-on notebooks on
+  distribution-free uncertainty quantification with conformal prediction,
+  covering split and full conformal prediction, adaptive prediction sets,
+  covariate shift, and time series with change points.
+type: software
+authors:
+  - family-names: Chakraborty
+    given-names: Tanujit
+    affiliation: "Sorbonne University Abu Dhabi and Sorbonne Center for Artificial Intelligence, Paris"
+  - family-names: Datta
+    given-names: Swarnadeep
+    affiliation: "Indian Statistical Institute, Kolkata"
+  - family-names: Kundu
+    given-names: Soumyajoy
+    affiliation: "Indian Institute of Science, Bengaluru"
+    orcid: "https://orcid.org/0009-0008-2720-4624"
+date-released: 2026-12-21
+license: MIT
+url: "https://soumyajoykundu.github.io/ICVGIP2026-CP-Tutorial-Page/"
+repository-code: "https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page"
+keywords:
+  - conformal prediction
+  - uncertainty quantification
+  - distribution-free inference
+  - computer vision
+  - ICVGIP

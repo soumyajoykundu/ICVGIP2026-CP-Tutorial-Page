@@ -16,13 +16,50 @@
 
     <meta
         name="description"
-        content="ICVGIP 2026 Tutorial — Uncertainty Quantification via Conformal Prediction"
+        content="ICVGIP 2026 Tutorial — Uncertainty Quantification via Conformal Prediction. Slides, two runnable Colab notebooks, and a reading list. 21 December 2026, Kolkata, India."
     >
 
     <meta
         name="author"
         content="Tanujit Chakraborty, Soumyajoy Kundu, Swarnadeep Datta"
     >
+
+    <meta
+        name="keywords"
+        content="conformal prediction, uncertainty quantification, distribution-free, computer vision, ICVGIP 2026, tutorial, prediction sets, distribution shift"
+    >
+
+    <link
+        rel="canonical"
+        href="https://soumyajoykundu.github.io/ICVGIP2026-CP-Tutorial-Page/"
+    >
+
+    <meta name="theme-color" content="#0b1426">
+
+
+    <!-- =====================================================
+         SOCIAL PREVIEW
+    ====================================================== -->
+
+    <meta property="og:type" content="website">
+
+    <meta
+        property="og:title"
+        content="Uncertainty Quantification via Conformal Prediction — ICVGIP 2026 Tutorial"
+    >
+
+    <meta
+        property="og:description"
+        content="A three-hour tutorial on distribution-free uncertainty quantification. Slides, two runnable Colab notebooks, and a reading list."
+    >
+
+    <meta
+        property="og:url"
+        content="https://soumyajoykundu.github.io/ICVGIP2026-CP-Tutorial-Page/"
+    >
+
+    <meta name="twitter:card" content="summary">
+
 
     <link
         rel="stylesheet"
@@ -36,10 +73,76 @@
 
 
     <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <div class="site-nav">
+
+        <div class="site-nav-inner">
+
+
+            <a class="nav-brand" href="#top">
+
+                <span class="nav-brand-mark">CP</span>
+
+                <span class="nav-brand-text">
+
+                    ICVGIP 2026
+
+                    <span>Conformal Prediction</span>
+
+                </span>
+
+            </a>
+
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-label="Toggle navigation menu"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <nav class="nav" aria-label="Section navigation">
+
+                <a href="#abstract">Abstract</a>
+
+                <a href="#agenda">Agenda</a>
+
+                <a href="#materials">Materials</a>
+
+                <a href="#speakers">Speakers</a>
+
+                <a
+                    class="nav-cta"
+                    href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    GitHub ↗
+                </a>
+
+            </nav>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
          HERO
     ====================================================== -->
 
-    <header class="hero">
+    <header class="hero" id="top">
 
         <div class="hero-inner">
 
@@ -76,7 +179,7 @@
 
                 <a
                     class="hero-link"
-                    href="slides.pdf"
+                    href="slides/ICVGIP2026-Conformal-Prediction-Tutorial.pdf"
                     target="_blank"
                     rel="noopener"
                 >
@@ -90,6 +193,38 @@
                         [All Slides]
                     </span>
 
+                </a>
+
+            </div>
+
+
+            <div class="hero-secondary">
+
+                <a
+                    class="hero-pill"
+                    href="https://colab.research.google.com/github/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/01_split_and_full_conformal_vision.ipynb"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Hands-on 1 · Colab
+                </a>
+
+                <a
+                    class="hero-pill"
+                    href="https://colab.research.google.com/github/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/02_distribution_shift_and_time_series.ipynb"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Hands-on 2 · Colab
+                </a>
+
+                <a
+                    class="hero-pill"
+                    href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Code &amp; Materials
                 </a>
 
             </div>
@@ -198,7 +333,7 @@
              ABSTRACT
         ====================================================== -->
 
-        <section class="content-section">
+        <section class="content-section" id="abstract">
 
 
             <div class="section-heading">
@@ -235,7 +370,7 @@
                     posteriors, bootstrap intervals, softmax confidence scores,
                     and quantile regression either rely on strong distributional
                     assumptions, require expensive re-sampling, or provide no
-                    rigorous coverage guarantee at all. Conformal Prediction (CP) 
+                    rigorous coverage guarantee at all. Conformal Prediction (CP)
                     closes this gap: it is a model-agnostic,
                     distribution-free framework that wraps around any
                     pre-trained predictor and converts its point predictions
@@ -272,7 +407,7 @@
              AGENDA
         ====================================================== -->
 
-        <section class="agenda-section">
+        <section class="agenda-section" id="agenda">
 
 
             <div class="agenda-container">
@@ -350,6 +485,23 @@
                             </p>
 
 
+                            <div class="agenda-tags">
+
+                                <span>Why UQ</span>
+                                <span>Bayesian &amp; bootstrap baselines</span>
+                                <span>Calibration</span>
+                                <span>Exchangeability</span>
+
+                            </div>
+
+
+                            <div class="agenda-presenter">
+
+                                Tanujit Chakraborty · Sorbonne University
+
+                            </div>
+
+
                         </div>
 
 
@@ -400,6 +552,23 @@
                             </p>
 
 
+                            <div class="agenda-tags">
+
+                                <span>Split &amp; full conformal</span>
+                                <span>Nonconformity scores</span>
+                                <span>Coverage guarantee</span>
+                                <span>Adaptive prediction sets</span>
+
+                            </div>
+
+
+                            <div class="agenda-presenter">
+
+                                Swarnadeep Datta · Indian Statistical Institute
+
+                            </div>
+
+
                         </div>
 
 
@@ -423,7 +592,10 @@
                             <div class="agenda-heading">
 
                                 <h3>
-                                    Hands-on Implementation
+
+                                    Recent Advances
+                                    &amp; Hands-on Implementation
+
                                 </h3>
 
 
@@ -436,15 +608,34 @@
 
                             <p>
 
-                                Practical implementation of Conformal
-                                Prediction for representative prediction
-                                tasks; conformalization of pre-trained
-                                machine-learning and computer-vision
-                                models; and end-to-end workflows for
-                                calibration, uncertainty quantification,
-                                and evaluation.
+                                Conformal prediction beyond exchangeability
+                                — covariate shift, sequential and dependent
+                                data — followed by a tour of recent
+                                applications in vision-language models,
+                                medical imaging, time series, and language
+                                modelling. The session closes with a live
+                                notebook block: conformalizing pre-trained
+                                vision models end to end, from calibration
+                                through evaluation.
 
                             </p>
+
+
+                            <div class="agenda-tags">
+
+                                <span>Weighted conformal</span>
+                                <span>Distribution shift</span>
+                                <span>VLMs &amp; LLMs</span>
+                                <span>Two Colab notebooks</span>
+
+                            </div>
+
+
+                            <div class="agenda-presenter">
+
+                                Soumyajoy Kundu · Indian Institute of Science
+
+                            </div>
 
 
                         </div>
@@ -464,17 +655,385 @@
 
 
         <!-- =====================================================
+             MATERIALS
+        ====================================================== -->
+
+        <section class="content-section" id="materials">
+
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    03
+                </div>
+
+                <div>
+
+                    <div class="section-label">
+                        SLIDES, CODE &amp; READING
+                    </div>
+
+                    <h2>
+                        Materials
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <p class="section-intro">
+
+                Everything shown in the session is open and self-contained.
+                The notebooks run end to end in Google Colab on a free T4 —
+                no local setup, no dataset downloads beyond what the first
+                cell fetches.
+
+            </p>
+
+
+            <div class="materials-grid">
+
+
+                <!-- SLIDES -->
+
+                <article class="material-card">
+
+                    <div class="material-top">
+
+                        <span class="material-badge badge-slides">
+                            SLIDES
+                        </span>
+
+                        <span class="material-meta">
+                            PDF · PPTX
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Complete Tutorial Deck
+                    </h3>
+
+                    <p>
+
+                        All three parts in one deck — foundations, theory and
+                        construction, advances under distribution shift, and
+                        the applications tour. Figures and every cited paper
+                        are footnoted on the slide where they appear.
+
+                    </p>
+
+                    <div class="material-links">
+
+                        <a
+                            href="slides/ICVGIP2026-Conformal-Prediction-Tutorial.pdf"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            View PDF ↗
+                        </a>
+
+                        <a
+                            href="slides/ICVGIP2026-Conformal-Prediction-Tutorial.pptx"
+                        >
+                            Download PPTX ↓
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- NOTEBOOK 1 -->
+
+                <article class="material-card">
+
+                    <div class="material-top">
+
+                        <span class="material-badge badge-nb1">
+                            HANDS-ON 1
+                        </span>
+
+                        <span class="material-meta">
+                            ~10 min · T4
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Split &amp; Full Conformal Prediction for Vision
+                    </h3>
+
+                    <p>
+
+                        Starts from a confident mistake made by a zero-shot
+                        CLIP classifier and builds split conformal prediction
+                        from scratch around it. Verifies the coverage
+                        guarantee empirically against its Beta distribution,
+                        compares LAC with adaptive prediction sets across
+                        difficulty bins, then implements full conformal
+                        prediction on a frozen backbone.
+
+                    </p>
+
+                    <div class="material-links">
+
+                        <a
+                            href="https://colab.research.google.com/github/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/01_split_and_full_conformal_vision.ipynb"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Open in Colab ↗
+                        </a>
+
+                        <a
+                            href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/01_split_and_full_conformal_vision.ipynb"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            View on GitHub ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- NOTEBOOK 2 -->
+
+                <article class="material-card">
+
+                    <div class="material-top">
+
+                        <span class="material-badge badge-nb2">
+                            HANDS-ON 2
+                        </span>
+
+                        <span class="material-meta">
+                            ~15 min · T4
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Distribution Shift &amp; Sequential Data
+                    </h3>
+
+                    <p>
+
+                        Shows the guarantee breaking. A pre-trained ResNet-50
+                        meets progressively corrupted ImageNet data, coverage
+                        collapses, and weighted conformal prediction with
+                        estimated density ratios brings it back. Closes with
+                        adaptive conformal inference on a time series that
+                        contains a change point.
+
+                    </p>
+
+                    <div class="material-links">
+
+                        <a
+                            href="https://colab.research.google.com/github/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/02_distribution_shift_and_time_series.ipynb"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Open in Colab ↗
+                        </a>
+
+                        <a
+                            href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/notebooks/02_distribution_shift_and_time_series.ipynb"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            View on GitHub ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- READING LIST -->
+
+                <article class="material-card">
+
+                    <div class="material-top">
+
+                        <span class="material-badge badge-reading">
+                            READING
+                        </span>
+
+                        <span class="material-meta">
+                            Annotated
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Reading List &amp; References
+                    </h3>
+
+                    <p>
+
+                        Where to go next, grouped by theme and annotated with
+                        a line on what each paper actually contributes —
+                        foundations, prediction sets for classification,
+                        beyond exchangeability, and the application papers
+                        cited in Part III.
+
+                    </p>
+
+                    <div class="material-links">
+
+                        <a
+                            href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/resources/reading-list.md"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Read the list ↗
+                        </a>
+
+                        <a
+                            href="https://github.com/valeman/awesome-conformal-prediction"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Awesome CP ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BEFORE THE SESSION
+            ================================================== -->
+
+            <div class="prereq-card">
+
+
+                <div class="prereq-head">
+
+                    <div class="section-label">
+                        BEFORE YOU ARRIVE
+                    </div>
+
+                    <h3>
+                        Five minutes of setup
+                    </h3>
+
+                    <p>
+
+                        Nothing is required to follow the talk. If you want to
+                        run the code along with us, do this the night before —
+                        conference Wi-Fi is not the place to discover a failed
+                        download.
+
+                    </p>
+
+                </div>
+
+
+                <ol class="prereq-list">
+
+
+                    <li>
+
+                        <span class="prereq-step">1</span>
+
+                        <div>
+
+                            <strong>Sign in to Google Colab.</strong>
+
+                            A free account is enough. Both notebooks are
+                            linked above and open directly from GitHub.
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="prereq-step">2</span>
+
+                        <div>
+
+                            <strong>Switch the runtime to a GPU.</strong>
+
+                            <em>Runtime → Change runtime type → T4 GPU.</em>
+                            The notebooks run on CPU too, just slower.
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="prereq-step">3</span>
+
+                        <div>
+
+                            <strong>Run the first cell of each notebook once.</strong>
+
+                            It installs the dependencies and fetches the
+                            pre-trained weights, which is the only part that
+                            needs a good connection.
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <span class="prereq-step">4</span>
+
+                        <div>
+
+                            <strong>Bring the basics.</strong>
+
+                            Comfort with Python and NumPy, and a rough memory
+                            of what a quantile is. No measure theory, no prior
+                            exposure to conformal prediction.
+
+                        </div>
+
+                    </li>
+
+
+                </ol>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
              SPEAKERS
         ====================================================== -->
 
-        <section class="content-section speakers-section">
+        <section class="content-section speakers-section" id="speakers">
 
 
             <div class="section-heading">
 
 
                 <div class="section-number">
-                    03
+                    04
                 </div>
 
 
@@ -507,6 +1066,7 @@
                     <img
                         src="assets/tanujit_chakraborty.png"
                         alt="Dr. Tanujit Chakraborty"
+                        loading="lazy"
                     >
 
                 </div>
@@ -581,6 +1141,7 @@
                     <img
                         src="assets/soumyajoy_kundu.png"
                         alt="Soumyajoy Kundu"
+                        loading="lazy"
                     >
 
                 </div>
@@ -655,6 +1216,7 @@
                     <img
                         src="assets/swarnadeep_datta.jpeg"
                         alt="Swarnadeep Datta"
+                        loading="lazy"
                     >
 
                 </div>
@@ -746,20 +1308,40 @@
                 </p>
 
 
-                <a
-                    class="conference-button"
-                    href="https://icvgip.in/2026/"
-                    target="_blank"
-                    rel="noopener"
-                >
+                <div class="cta-button-row">
 
-                    ICVGIP 2026 Website
+                    <a
+                        class="conference-button"
+                        href="https://icvgip.in/2026/"
+                        target="_blank"
+                        rel="noopener"
+                    >
 
-                    <span>
-                        ↗
-                    </span>
+                        ICVGIP 2026 Website
 
-                </a>
+                        <span>
+                            ↗
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        class="conference-button secondary"
+                        href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page"
+                        target="_blank"
+                        rel="noopener"
+                    >
+
+                        Slides &amp; Code Repository
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </a>
+
+                </div>
 
 
             </div>
@@ -785,10 +1367,42 @@
                 © 2026 ICVGIP Tutorial · Uncertainty Quantification via Conformal Prediction
             </p>
 
+
+            <div class="footer-links">
+
+                <a
+                    href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Repository
+                </a>
+
+                <a
+                    href="slides/ICVGIP2026-Conformal-Prediction-Tutorial.pdf"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Slides
+                </a>
+
+                <a
+                    href="https://github.com/soumyajoykundu/ICVGIP2026-CP-Tutorial-Page/blob/main/LICENSE"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    MIT License
+                </a>
+
+            </div>
+
         </div>
 
 
     </footer>
+
+
+    <script src="script.js"></script>
 
 
 </body>
