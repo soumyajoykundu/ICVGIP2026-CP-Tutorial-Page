@@ -61,9 +61,13 @@
     <meta name="twitter:card" content="summary">
 
 
+    <!-- The version query forces browsers and the Pages CDN to fetch
+         the current stylesheet instead of a cached copy. Bump the date
+         whenever styles.css changes. -->
+
     <link
         rel="stylesheet"
-        href="styles.css"
+        href="styles.css?v=20261221"
     >
 
 </head>
@@ -310,7 +314,7 @@
 
                         <div class="event-value">
 
-                            Indian Statistical Institute
+                            IIT Kharagpur Research Park
 
                             <br>
 
@@ -358,6 +362,19 @@
 
 
             <div class="abstract-card">
+
+
+                <p class="abstract-lead">
+
+                    A model that is 90% accurate still gets one prediction in
+                    ten wrong, and it will not tell you which one. Conformal
+                    prediction turns any pre-trained predictor into one that
+                    outputs a <em>set</em> of labels guaranteed to contain the
+                    truth with a probability you choose — in finite samples,
+                    with no assumptions about the data-generating distribution,
+                    and without retraining the model.
+
+                </p>
 
 
                 <p>
@@ -697,7 +714,7 @@
 
                 <!-- SLIDES -->
 
-                <article class="material-card">
+                <article class="material-card wide">
 
                     <div class="material-top">
 
@@ -768,15 +785,53 @@
 
                     <p>
 
-                        Starts from a confident mistake made by a zero-shot
-                        CLIP classifier and builds split conformal prediction
-                        from scratch around it. Verifies the coverage
-                        guarantee empirically against its Beta distribution,
-                        compares LAC with adaptive prediction sets across
-                        difficulty bins, then implements full conformal
-                        prediction on a frozen backbone.
+                        You have shipped an image classifier. Your operations
+                        lead asks which images the model can handle alone and
+                        which should go to a human. Accuracy cannot answer
+                        that question; a prediction set can.
 
                     </p>
+
+
+                    <ul class="nb-outline">
+
+                        <li>
+                            <span>§1</span>
+                            A confident model, confidently wrong — CLIP's worst
+                            mistakes, as images
+                        </li>
+
+                        <li>
+                            <span>§2</span>
+                            Split conformal prediction, from scratch, in a
+                            dozen lines
+                        </li>
+
+                        <li>
+                            <span>§3</span>
+                            Is the guarantee real? Coverage over 300 calibration
+                            draws against the Beta distribution theory predicts
+                        </li>
+
+                        <li>
+                            <span>§4</span>
+                            LAC against APS: the same coverage, very different
+                            behaviour on hard inputs
+                        </li>
+
+                        <li>
+                            <span>§5</span>
+                            Set size as a triage signal
+                        </li>
+
+                        <li>
+                            <span>§6</span>
+                            Full conformal prediction on a frozen backbone, and
+                            what it costs in model fits
+                        </li>
+
+                    </ul>
+
 
                     <div class="material-links">
 
@@ -824,14 +879,52 @@
 
                     <p>
 
-                        Shows the guarantee breaking. A pre-trained ResNet-50
-                        meets progressively corrupted ImageNet data, coverage
-                        collapses, and weighted conformal prediction with
-                        estimated density ratios brings it back. Closes with
-                        adaptive conformal inference on a time series that
-                        contains a change point.
+                        Everything in Hands-on 1 rests on one assumption. This
+                        notebook breaks it, watches the guarantee fail, and
+                        then repairs it.
 
                     </p>
+
+
+                    <ul class="nb-outline">
+
+                        <li>
+                            <span>§1</span>
+                            A pre-trained ResNet-50 on real ImageNet photographs,
+                            then the camera gets dirty
+                        </li>
+
+                        <li>
+                            <span>§2</span>
+                            An unsupervised shift alarm you can run in
+                            production, with no labels
+                        </li>
+
+                        <li>
+                            <span>§3</span>
+                            Weighted conformal prediction: density ratios from a
+                            domain classifier, and the guarantee recovered
+                        </li>
+
+                        <li>
+                            <span>§4</span>
+                            The price — a collapsing effective sample size, and
+                            where reweighting cannot help at all
+                        </li>
+
+                        <li>
+                            <span>§5</span>
+                            Time series: a series that changes regime twice
+                        </li>
+
+                        <li>
+                            <span>§6</span>
+                            Adaptive conformal inference in ten lines, then on a
+                            real series
+                        </li>
+
+                    </ul>
+
 
                     <div class="material-links">
 
@@ -859,7 +952,7 @@
 
                 <!-- READING LIST -->
 
-                <article class="material-card">
+                <article class="material-card wide">
 
                     <div class="material-top">
 
@@ -948,8 +1041,6 @@
 
                     <li>
 
-                        <span class="prereq-step">1</span>
-
                         <div>
 
                             <strong>Sign in to Google Colab.</strong>
@@ -963,8 +1054,6 @@
 
 
                     <li>
-
-                        <span class="prereq-step">2</span>
 
                         <div>
 
@@ -980,8 +1069,6 @@
 
                     <li>
 
-                        <span class="prereq-step">3</span>
-
                         <div>
 
                             <strong>Run the first cell of each notebook once.</strong>
@@ -996,8 +1083,6 @@
 
 
                     <li>
-
-                        <span class="prereq-step">4</span>
 
                         <div>
 
@@ -1368,6 +1453,17 @@
             </p>
 
 
+            <div class="footer-meta">
+
+                <!-- Filled in by script.js only once the count has
+                     actually come back. Stays empty otherwise, so the
+                     footer never shows a placeholder or a zero. -->
+
+                <span id="visit-count" hidden></span>
+
+            </div>
+
+
             <div class="footer-links">
 
                 <a
@@ -1402,7 +1498,7 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261221"></script>
 
 
 </body>
