@@ -1,22 +1,7 @@
 /* =========================================================
    ICVGIP 2026 — Conformal Prediction Tutorial
-   Navigation, and the footer visit count
+   Navigation: mobile menu + scroll-spy
 ========================================================= */
-
-
-/* ---------------------------------------------------------
-   SETUP — the one line you need to edit.
-
-   Create a free site at https://www.goatcounter.com (pick a
-   code, e.g. "icvgip-cp"), then put that code below.
-
-   Leave it empty and nothing happens at all: no tracking
-   request is sent and the footer shows no count. That is the
-   deliberate default, so the page is never broken or noisy
-   before the account exists.
---------------------------------------------------------- */
-
-const GOATCOUNTER_CODE = "";
 
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
@@ -91,65 +76,3 @@ if (sections.length && "IntersectionObserver" in window) {
 
   sections.forEach(entry => observer.observe(entry.el));
 }
-
-
-/* =========================================================
-   VISIT COUNT
-
-   Two separate jobs, both switched off when GOATCOUNTER_CODE
-   is empty:
-
-   1. load GoatCounter's count.js, which records this pageview
-   2. read the running total back and put it in the footer
-
-   The count is deliberately quiet — plain muted text at the
-   very bottom, no badge, no icon. If the request fails, is
-   blocked by an ad blocker, or the account does not exist
-   yet, the element simply stays hidden and the footer looks
-   exactly as it does now.
-========================================================= */
-
-(function visitCount() {
-  const code = (GOATCOUNTER_CODE || "").trim();
-  if (!code) return;
-
-  const base = "https://" + code + ".goatcounter.com";
-
-  /* --- 1. record the pageview ------------------------- */
-  /* count.js reads its endpoint from window.goatcounter when
-     the script tag carries no data-goatcounter attribute. */
-
-  window.goatcounter = window.goatcounter || {};
-  window.goatcounter.endpoint = base + "/count";
-
-  const tracker = document.createElement("script");
-  tracker.async = true;
-  tracker.src = "https://gc.zgo.at/count.js";
-  document.body.appendChild(tracker);
-
-  /* --- 2. show the running total ---------------------- */
-
-  const el = document.getElementById("visit-count");
-  if (!el || !("fetch" in window)) return;
-
-  /* Count one path, not two. A visitor arriving at
-     /index.html would otherwise be tallied separately from
-     one arriving at the directory itself. */
-
-  const path = location.pathname.replace(/index\.html$/, "");
-
-  fetch(base + "/counter/" + encodeURIComponent(path) + ".json")
-    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then(data => {
-      /* `count` arrives already formatted, thousands
-         separators included. */
-      const n = data && data.count;
-      if (!n) return;
-
-      el.textContent = n + (String(n).trim() === "1" ? " visit" : " visits");
-      el.hidden = false;
-    })
-    .catch(() => {
-      /* Nothing to do. No count is better than a broken one. */
-    });
-})();

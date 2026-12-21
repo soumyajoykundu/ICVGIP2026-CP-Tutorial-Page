@@ -2114,24 +2114,6 @@ html {
 }
 
 
-/* The deck and the reading list carry less copy than the two
-   notebooks, so they run full width instead of leaving a tall
-   empty card beside one. */
-
-.material-card.wide {
-
-    grid-column: 1 / -1;
-
-}
-
-
-.material-card.wide p {
-
-    max-width: 72ch;
-
-}
-
-
 .material-card {
 
     display: flex;
@@ -2405,8 +2387,6 @@ html {
 
     list-style: none;
 
-    counter-reset: prereq;
-
     display: flex;
 
     flex-direction: column;
@@ -2426,8 +2406,6 @@ html {
 
     align-items: start;
 
-    counter-increment: prereq;
-
     color: var(--text-soft);
 
     font-size: .9rem;
@@ -2437,9 +2415,7 @@ html {
 }
 
 
-.prereq-list li::before {
-
-    content: counter(prereq);
+.prereq-step {
 
     width: 30px;
 
@@ -2787,166 +2763,5 @@ html {
         gap: 18px;
 
     }
-
-}
-
-
-/* =========================================================
-   ABSTRACT LEAD-IN
-========================================================= */
-
-.abstract-card p.abstract-lead {
-
-    margin-bottom: 26px;
-
-    padding-bottom: 24px;
-
-    border-bottom: 1px solid var(--border);
-
-    color: var(--text);
-
-    font-size: 1.14rem;
-
-    line-height: 1.75;
-
-}
-
-
-.abstract-card p.abstract-lead em {
-
-    color: var(--purple-light);
-
-    font-style: italic;
-
-}
-
-
-/* =========================================================
-   NOTEBOOK OUTLINES
-========================================================= */
-
-.nb-outline {
-
-    margin: 0 0 22px;
-
-    padding: 18px 20px;
-
-    list-style: none;
-
-    background: rgba(11, 20, 38, .5);
-
-    border: 1px solid var(--border);
-
-    border-radius: 11px;
-
-}
-
-
-.nb-outline li {
-
-    display: grid;
-
-    grid-template-columns: 30px 1fr;
-
-    gap: 10px;
-
-    align-items: baseline;
-
-    padding: 6px 0;
-
-    color: var(--text-soft);
-
-    font-size: .85rem;
-
-    line-height: 1.6;
-
-}
-
-
-.nb-outline li + li {
-
-    border-top: 1px solid rgba(43, 59, 85, .5);
-
-}
-
-
-.nb-outline span {
-
-    color: var(--purple-light);
-
-    font-family: var(--serif);
-
-    font-size: .83rem;
-
-    font-weight: 700;
-
-}
-
-
-@media (max-width: 700px) {
-
-
-    .abstract-card p.abstract-lead {
-
-        font-size: 1rem;
-
-    }
-
-
-    .nb-outline {
-
-        padding: 14px 15px;
-
-    }
-
-
-    .nb-outline li {
-
-        grid-template-columns: 26px 1fr;
-
-        gap: 8px;
-
-        font-size: .8rem;
-
-    }
-
-}
-
-
-/* =========================================================
-   FOOTER VISIT COUNT
-
-   Deliberately recessive: smallest text on the page, muted
-   ink, its own line at the very bottom. It is a figure you
-   can look up, not something the page is about.
-========================================================= */
-
-.footer-meta {
-
-    flex-basis: 100%;
-
-    order: 3;
-
-}
-
-
-.footer-meta #visit-count {
-
-    color: var(--text-muted);
-
-    font-size: .72rem;
-
-    font-weight: 500;
-
-    letter-spacing: .03em;
-
-    opacity: .75;
-
-}
-
-
-.footer-meta #visit-count[hidden] {
-
-    display: none;
 
 }
